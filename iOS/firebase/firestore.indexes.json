@@ -1,0 +1,70 @@
+{
+  "//": [
+    "PawJournal Firestore composite indexes (spec §5.2), for project pawjournal-19d71.",
+    "",
+    "§5.2 asks for: entries composite on (deletedAt, occurredAt desc) and (type, occurredAt desc).",
+    "Both are collectionGroup scoped, not collection: entries live under",
+    "users/{uid}/dogs/{dogId}/entries, so a query that spans a user's dogs is a collection-group",
+    "query, and a COLLECTION-scoped index would not serve it.",
+    "",
+    "The ownerUid+updatedAt indexes are not in §5.2 but are required by §6's pull path. See the",
+    "note on the entries one below, and the 'ownerUid and collection-group reads' section in",
+    "CLAUDE.md — that field is load-bearing, not redundant.",
+    "",
+    "Deploy: firebase deploy --only firestore:indexes",
+    "",
+    "NOTE: `firebase deploy` never DELETES indexes that aren't in this file, so the server can",
+    "accumulate cruft this file doesn't describe. An earlier deploy left an entries",
+    "(dogId+updatedAt) index behind that nothing queries; every write to entries still pays to",
+    "maintain it. Prune with `firebase firestore:indexes --help` / the console when convenient."
+  ],
+  "indexes": [
+    {
+      "collectionGroup": "entries",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "deletedAt", "order": "ASCENDING" },
+        { "fieldPath": "occurredAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "entries",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "type", "order": "ASCENDING" },
+        { "fieldPath": "occurredAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "//": [
+        "§6's pull path: collectionGroup('entries') filtered by ownerUid and ordered by",
+        "updatedAt. The ownerUid filter isn't optional — the security rules can't authorize a",
+        "collection-group read by path, so the query must carry it, and an equality filter plus",
+        "an order-by on a different field needs this composite index."
+      ],
+      "collectionGroup": "entries",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "ownerUid", "order": "ASCENDING" },
+        { "fieldPath": "updatedAt", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "analyses",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "ownerUid", "order": "ASCENDING" },
+        { "fieldPath": "updatedAt", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "analyses",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "urgency", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
