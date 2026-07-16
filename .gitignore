@@ -1,0 +1,24 @@
+# The Xcode project is generated from iOS/project.yml by XcodeGen and must not be committed —
+# editing it by hand is a mistake, and a committed copy invites exactly that. Run `xcodegen
+# generate` after cloning, and again after any file add/remove or target change.
+*.xcodeproj
+*.xcworkspace
+
+# Xcode / build
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+.swiftpm/
+Packages/
+Package.resolved
+
+# macOS
+.DS_Store
+
+# Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
