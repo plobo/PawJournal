@@ -1,0 +1,387 @@
+[
+  {
+    "id": "stool-normal-formed",
+    "subject": "stool",
+    "attributes": { "consistency": ["2_firm_segmented", "3_log_moist", "4_very_moist_log"], "color": ["normal_brown"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "This looks like a normal stool",
+    "body": "A brown, log-shaped stool that holds its form is what a healthy dog's stool usually looks like. On the Purina scale this sits in the ideal range of 2 to 3. Nothing here needs action.",
+    "urgency": "monitor",
+    "source": "Purina Fecal Scoring System",
+    "likelihood": "common",
+    "suggestedActions": ["Nothing to do — this is a normal stool."],
+    "watchFor": ["A sudden change in consistency or colour", "Blood or mucus appearing", "Straining to pass stool"]
+  },
+  {
+    "id": "stool-loose-dietary",
+    "subject": "stool",
+    "attributes": { "consistency": ["5_soft_no_shape", "6_mushy_piles", "7_watery"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Dietary upset or a sudden food change",
+    "body": "Loose stool is most often caused by a change of food, a stolen snack, or something scavenged on a walk. It usually settles within a day or two once the gut calms down. Persistent or worsening diarrhoea is a different matter and needs a vet.",
+    "urgency": "monitor",
+    "source": "American Kennel Club — Dog Diarrhea: Causes and Treatment",
+    "likelihood": "common",
+    "suggestedActions": [
+      "Make sure fresh water is always available.",
+      "Keep meals plain and consistent for the next day or two.",
+      "Note whether your dog is still bright, playful, and eating."
+    ],
+    "watchFor": ["Blood in the stool", "Repeated vomiting", "Lethargy or refusal to drink", "Diarrhoea lasting more than 48 hours"]
+  },
+  {
+    "id": "stool-mucus",
+    "subject": "stool",
+    "attributes": { "contents": ["mucus"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Mucus in the stool",
+    "body": "A slimy coating is produced by the large intestine and often shows up alongside irritation of the colon. A small amount now and then is common and not usually urgent on its own. Together with diarrhoea, blood, or straining, it's worth a vet's opinion.",
+    "urgency": "monitor",
+    "source": "Merck Veterinary Manual — Disorders of the Large Intestine in Dogs",
+    "likelihood": "common",
+    "suggestedActions": ["Keep an eye on the next few stools.", "Note whether your dog is straining or going more often than usual."],
+    "watchFor": ["Blood appearing alongside the mucus", "Straining without producing much", "Diarrhoea that doesn't settle in 48 hours"]
+  },
+  {
+    "id": "stool-parasites",
+    "subject": "stool",
+    "attributes": { "contents": ["worms"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Intestinal parasites",
+    "body": "Visible worms or rice-like segments in the stool mean an intestinal parasite. This is treatable, and treatment is straightforward, but it needs the right medication for the right parasite. Puppies are affected more often and tolerate it less well.",
+    "urgency": "vetSoon",
+    "source": "Companion Animal Parasite Council — Ascarid (Roundworm) Guidelines",
+    "likelihood": "common",
+    "suggestedActions": [
+      "Book a vet appointment in the next few days.",
+      "Bring a fresh stool sample with you.",
+      "Wash your hands well after handling — some parasites can pass to people."
+    ],
+    "watchFor": ["Weight loss", "A pot-bellied appearance in a puppy", "Diarrhoea or vomiting"]
+  },
+  {
+    "id": "stool-frank-blood",
+    "subject": "stool",
+    "attributes": { "contents": ["frank_blood"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Fresh blood in the stool",
+    "body": "Bright red blood means bleeding low down in the gut, near the end of the digestive tract. Causes range from straightforward colitis to serious illness, and the amount of blood doesn't reliably tell you which. This needs a vet's assessment today.",
+    "urgency": "vetNow",
+    "source": "Merck Veterinary Manual — Gastrointestinal Bleeding in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Contact your vet today.",
+      "Photograph the stool to show them — you have one on this entry already.",
+      "Keep fresh water available and don't withhold it."
+    ],
+    "watchFor": ["Weakness or collapse", "Pale gums", "Vomiting alongside the blood"]
+  },
+  {
+    "id": "stool-melena",
+    "subject": "stool",
+    "attributes": { "color": ["black_tarry"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Black, tarry stool (melena)",
+    "body": "Black, sticky, tar-like stool usually means blood that has been digested on its way through the gut, which points to bleeding higher up — the stomach or small intestine. It can look deceptively minor while meaningful bleeding is happening. Dogs can seem well and still need urgent care.",
+    "urgency": "vetNow",
+    "source": "Merck Veterinary Manual — Gastrointestinal Bleeding in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Contact your vet today, even if your dog seems fine.",
+      "Tell them about any medications, especially anti-inflammatories.",
+      "Bring the photo on this entry."
+    ],
+    "watchFor": ["Pale gums", "Weakness or wobbliness", "Vomiting, especially with a coffee-ground look"]
+  },
+  {
+    "id": "stool-pale-grey",
+    "subject": "stool",
+    "attributes": { "color": ["gray_greasy", "pale"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Pale or greasy stool",
+    "body": "Stool that is pale, grey, or unusually greasy can mean fat isn't being digested properly, which points at the pancreas or the liver. It's not an emergency in itself, but it's not something that resolves on its own either. A vet visit in the next few days is sensible.",
+    "urgency": "vetSoon",
+    "source": "Merck Veterinary Manual — Exocrine Pancreatic Insufficiency in Dogs",
+    "likelihood": "possible",
+    "suggestedActions": ["Book a vet appointment in the next few days.", "Note any weight loss or increased appetite."],
+    "watchFor": ["Weight loss despite a good appetite", "Ongoing greasy or voluminous stools"]
+  },
+  {
+    "id": "vomit-acute-single",
+    "subject": "vomit",
+    "attributes": { "type": ["undigested_food", "white_foam"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "One-off vomiting",
+    "body": "A single vomit of food or white foam in a dog who is otherwise bright is common and often means nothing more than eating too fast or an empty stomach. What matters is what follows: whether it repeats, and whether your dog stays themselves. Repeated vomiting is a different situation.",
+    "urgency": "monitor",
+    "source": "American Kennel Club — Why Is My Dog Vomiting?",
+    "likelihood": "common",
+    "suggestedActions": [
+      "Keep fresh water available.",
+      "Offer a small, plain meal in a few hours rather than a full one now.",
+      "Log it if it happens again — the pattern matters more than one episode."
+    ],
+    "watchFor": ["More than two or three episodes in a day", "Blood or a coffee-ground appearance", "Trying to vomit without bringing anything up", "Lethargy"]
+  },
+  {
+    "id": "vomit-bile",
+    "subject": "vomit",
+    "attributes": { "type": ["bile_yellow"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Yellow bile",
+    "body": "Yellow or greenish bile usually means the stomach was empty when your dog vomited, which is why it often happens early in the morning. On its own and occasionally, it's rarely serious. If it's happening most mornings, a change in feeding times often helps and is worth discussing with your vet.",
+    "urgency": "monitor",
+    "source": "Merck Veterinary Manual — Vomiting in Small Animals",
+    "likelihood": "common",
+    "suggestedActions": ["Consider a small meal later in the evening.", "Note the time of day it happens."],
+    "watchFor": ["Vomiting more than a couple of times a day", "Weight loss", "Lethargy"]
+  },
+  {
+    "id": "vomit-blood",
+    "subject": "vomit",
+    "attributes": { "type": ["red_blood", "coffee_ground"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Blood in the vomit",
+    "body": "Fresh blood, or a dark gritty 'coffee-ground' appearance from digested blood, means bleeding in the stomach or upper gut. Ulcers, swallowed foreign objects, and some medications can all cause it. This needs a vet today regardless of how well your dog seems.",
+    "urgency": "vetNow",
+    "source": "Merck Veterinary Manual — Gastrointestinal Bleeding in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Contact your vet today.",
+      "Tell them about any medications, especially anti-inflammatories.",
+      "Don't give any more food until you've spoken to them."
+    ],
+    "watchFor": ["Pale gums", "Weakness or collapse", "A swollen or painful belly"]
+  },
+  {
+    "id": "vomit-foreign-material",
+    "subject": "vomit",
+    "attributes": { "type": ["foreign_material"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Something swallowed",
+    "body": "Bringing up foreign material means your dog ate something they shouldn't have. The piece that comes back up is rarely the whole story — what stays behind can block the gut, and a blockage is a surgical emergency. Vomiting that keeps going after the object appears is the sign that matters.",
+    "urgency": "vetSoon",
+    "source": "Merck Veterinary Manual — Gastrointestinal Obstruction in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Contact your vet today and describe what came up.",
+      "Try to work out what it was and how much is missing.",
+      "Don't wait to see if the rest passes on its own."
+    ],
+    "watchFor": ["Repeated vomiting", "No stool being passed", "A painful or swollen belly", "Lethargy"]
+  },
+  {
+    "id": "behavior-praying-position",
+    "subject": "behavior",
+    "attributes": { "posture": ["praying_position", "hunched"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "A posture that suggests belly pain",
+    "body": "Front end down, rear end up — often called the praying or prayer position — is a way dogs relieve pressure on a painful abdomen. A hunched, tucked-up stance means much the same thing. It's a reliable sign of belly pain and shouldn't be waited out.",
+    "urgency": "vetSoon",
+    "source": "Merck Veterinary Manual — Acute Abdomen in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Contact your vet today.",
+      "Note whether your dog will settle, eat, or let you touch their belly.",
+      "Don't give human painkillers — many are toxic to dogs."
+    ],
+    "watchFor": ["A swollen or hard belly", "Trying to vomit without bringing anything up", "Restlessness and inability to settle", "Pale gums"]
+  },
+  {
+    "id": "behavior-gums-pale",
+    "subject": "behavior",
+    "attributes": { "gumColor": ["pale_white"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Pale or white gums",
+    "body": "Healthy gums are pink. Pale or white gums mean not enough blood is reaching them, which can come from blood loss, shock, or severe anaemia. This is one of the clearest emergency signs you can see without any equipment.",
+    "urgency": "vetNow",
+    "source": "Merck Veterinary Manual — Anemia in Dogs",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Go to a vet now — call ahead so they're expecting you.",
+      "Keep your dog warm and still on the way.",
+      "Don't offer food or water until a vet has seen them."
+    ],
+    "watchFor": ["Weakness or collapse", "Fast breathing", "A distended belly"]
+  },
+  {
+    "id": "behavior-gums-blue",
+    "subject": "behavior",
+    "attributes": { "gumColor": ["blue_gray"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Blue or grey gums",
+    "body": "A blue or grey tinge to the gums means the blood isn't carrying enough oxygen. This is an immediate emergency — minutes matter, not hours. Go now.",
+    "urgency": "vetNow",
+    "source": "Merck Veterinary Manual — Respiratory Distress in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": ["Go to an emergency vet now.", "Keep your dog calm and don't restrain them in a way that makes breathing harder.", "Call ahead."],
+    "watchFor": ["Open-mouth breathing", "Noisy or laboured breathing", "Collapse"]
+  },
+  {
+    "id": "behavior-gums-yellow",
+    "subject": "behavior",
+    "attributes": { "gumColor": ["yellow"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Yellow gums (jaundice)",
+    "body": "A yellow tinge to the gums, or to the whites of the eyes, means a pigment called bilirubin is building up. It points to the liver, the gallbladder, or red blood cells breaking down. None of those wait, and none improve on their own.",
+    "urgency": "vetNow",
+    "source": "Merck Veterinary Manual — Jaundice in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": ["Contact your vet today.", "Note any change in appetite, energy, or the colour of urine or stool."],
+    "watchFor": ["Dark orange urine", "Vomiting", "Lethargy", "Loss of appetite"]
+  },
+  {
+    "id": "behavior-head-pressing",
+    "subject": "behavior",
+    "attributes": { "posture": ["head_pressing"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Head pressing",
+    "body": "Pressing the head into a wall, a corner, or the floor and holding it there is not a quirk — it's a neurological sign, and it points to problems affecting the brain such as liver shunts or toxins. It is quite different from a dog resting their head against something. It needs a vet now.",
+    "urgency": "vetNow",
+    "source": "Merck Veterinary Manual — Hepatic Encephalopathy in Small Animals",
+    "likelihood": "possible",
+    "suggestedActions": ["Go to a vet now.", "Note anything your dog might have eaten or been exposed to.", "Keep them somewhere safe where they can't injure themselves."],
+    "watchFor": ["Circling or pacing", "Disorientation", "Seizures", "Blindness"]
+  },
+  {
+    "id": "behavior-scooting",
+    "subject": "behavior",
+    "attributes": { "posture": ["scooting"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Scooting",
+    "body": "Dragging the bottom along the ground usually means irritation around the anus. Full anal glands are the most common cause, followed by parasites and allergies. It's uncomfortable rather than dangerous, but it doesn't tend to resolve without help.",
+    "urgency": "vetSoon",
+    "source": "Merck Veterinary Manual — Anal Sac Disease in Dogs",
+    "likelihood": "common",
+    "suggestedActions": ["Book a routine vet appointment.", "Mention any recent diarrhoea or change in stool."],
+    "watchFor": ["Swelling or redness near the anus", "A bad smell", "Licking the area constantly", "Blood or pus"]
+  },
+  {
+    "id": "behavior-lameness",
+    "subject": "behavior",
+    "attributes": { "posture": ["lame_three_legged"] },
+    "sizeClasses": [],
+    "lifeStages": [],
+    "title": "Holding a leg up",
+    "body": "Refusing to put weight on a leg means real pain. Causes range from a thorn in a pad to a torn ligament or a fracture, and a dog's willingness to keep going doesn't tell you which. Sudden non-weight-bearing lameness should be seen rather than rested and hoped about.",
+    "urgency": "vetSoon",
+    "source": "Merck Veterinary Manual — Lameness in Dogs",
+    "likelihood": "common",
+    "suggestedActions": [
+      "Check the paw and pad for anything obvious, if your dog will let you.",
+      "Keep them on a lead and rested until a vet has looked.",
+      "Don't give human painkillers — many are toxic to dogs."
+    ],
+    "watchFor": ["Swelling", "A leg at an odd angle", "Yelping when touched", "Not improving within 24 hours"]
+  },
+  {
+    "id": "general-bloat-gdv",
+    "//": [
+      "Scoped to behaviour and to pain postures. It was subject 'general' with no attributes,",
+      "which matched EVERY finding for a Large or Giant dog — so a photo of a perfectly normal",
+      "stool from a Labrador surfaced 'Bloat (GDV) — a surgical emergency' and drove the whole",
+      "result to vetNow. A false bloat alarm on healthy poop is not a harmless over-call: it is",
+      "exactly how §7.9's vetNow gets trained out of a user.",
+      "",
+      "RedFlagRules is what catches real bloat (retching + distended + restless, two of three).",
+      "This passage's job is only to explain it once those signs are present."
+    ],
+    "subject": "behavior",
+    "attributes": { "posture": ["praying_position", "hunched", "tense"] },
+    "sizeClasses": ["large", "giant"],
+    "lifeStages": [],
+    "title": "Bloat (GDV) — a surgical emergency",
+    "body": "In deep-chested dogs, the stomach can fill with gas and then twist, cutting off its own blood supply. The picture is a dog trying to vomit and bringing nothing up, a swelling belly, pacing, and being unable to settle. Without surgery it is usually fatal within hours, and it is the reason to go now rather than wait until morning.",
+    "urgency": "vetNow",
+    "source": "American College of Veterinary Surgeons — Gastric Dilatation-Volvulus",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Go to an emergency vet now. Call them on the way so they can prepare.",
+      "Do not offer food or water.",
+      "Do not wait to see whether it settles — it does not."
+    ],
+    "watchFor": ["Trying to vomit with nothing coming up", "A swelling or drum-tight belly", "Pacing and being unable to settle", "Pale gums", "Collapse"]
+  },
+  {
+    "id": "general-puppy-dehydration",
+    "//": "Constrained to loose stool. Unconstrained it fired on every photo of every puppy.",
+    "subject": "general",
+    "attributes": { "consistency": ["5_soft_no_shape", "6_mushy_piles", "7_watery"] },
+    "sizeClasses": [],
+    "lifeStages": ["puppy", "adolescent"],
+    "title": "Puppies dehydrate quickly",
+    "body": "A puppy has far less fluid reserve than an adult dog, so the same diarrhoea that an adult shrugs off can dehydrate a puppy dangerously within a day. Low blood sugar can follow, especially in small breeds. This is why the threshold for calling a vet is lower for a puppy than for a grown dog.",
+    "urgency": "vetSoon",
+    "source": "AAHA Canine Life Stage Guidelines",
+    "likelihood": "common",
+    "suggestedActions": [
+      "Make sure fresh water is always available.",
+      "Check the gums — they should be wet, not tacky.",
+      "Contact your vet today rather than waiting to see how it goes."
+    ],
+    "watchFor": ["Not drinking", "Sleepiness or floppiness", "Vomiting alongside the diarrhoea", "Gums that feel dry or tacky"]
+  },
+  {
+    "id": "general-parvo-consideration",
+    "//": [
+      "Constrained to loose or bloody stool. Unconstrained, this vetNow passage matched EVERY",
+      "photo of EVERY puppy — so a healthy puppy stool came back as a parvo emergency.",
+      "Parvo's real signature is the triad, which RedFlagRules.puppyTriad catches."
+    ],
+    "subject": "general",
+    "attributes": {
+      "consistency": ["6_mushy_piles", "7_watery"],
+      "contents": ["frank_blood"]
+    },
+    "sizeClasses": [],
+    "lifeStages": ["puppy"],
+    "title": "Parvovirus is worth ruling out in a young puppy",
+    "body": "Parvovirus causes severe diarrhoea, often bloody, together with vomiting and rapid collapse in unvaccinated or partly vaccinated puppies. It moves fast and it is frequently fatal without intensive treatment, but it is very treatable when caught early. Any vet will want to know the vaccination history first.",
+    "urgency": "vetNow",
+    "source": "World Small Animal Veterinary Association — Vaccination Guidelines",
+    "likelihood": "possible",
+    "suggestedActions": [
+      "Contact a vet now and tell them you're worried about parvo — they may want to keep you out of the waiting room.",
+      "Have the vaccination record to hand.",
+      "Keep your puppy away from other dogs."
+    ],
+    "watchFor": ["Bloody diarrhoea", "Repeated vomiting", "Refusing to drink", "Floppiness or collapse"]
+  },
+  {
+    "id": "general-senior-new-signs",
+    "//": [
+      "Constrained to loose stool. Unconstrained it appeared as a 'possible concern' on every",
+      "senior analysis, including perfectly normal ones — noise that makes the app look like it",
+      "isn't reading the photo. ContextRules.seniorNewOnset is what actually applies the lower",
+      "threshold, and it covers vomit and behaviour too; this passage is only the prose."
+    ],
+    "subject": "general",
+    "attributes": { "consistency": ["5_soft_no_shape", "6_mushy_piles", "7_watery"] },
+    "sizeClasses": [],
+    "lifeStages": ["senior"],
+    "title": "New signs in an older dog deserve a lower threshold",
+    "body": "Older dogs are more likely to have something going on underneath, and they compensate well enough that changes look small until they aren't. A new symptom in a senior dog is worth taking more seriously than the same symptom in a young one. It is usually easier to sort out early.",
+    "urgency": "vetSoon",
+    "source": "AAHA Canine Life Stage Guidelines",
+    "likelihood": "common",
+    "suggestedActions": ["Book a vet appointment in the next few days.", "Note anything else that's changed — drinking, appetite, energy, weight."],
+    "watchFor": ["Drinking noticeably more", "Weight loss", "Getting tired on the usual walk", "Any sign that keeps coming back"]
+  }
+]

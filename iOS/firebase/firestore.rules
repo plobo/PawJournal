@@ -1,0 +1,107 @@
+rules_version = '2';
+
+// PawJournal Firestore security rules (spec §5.2).
+//
+// The whole model: a user may read and write only under their own uid. There is no sharing, no
+// public data, and no admin surface in v1, so anything that isn't "your own uid" is a deny.
+//
+// §5.2: "Write these rules; do not ship the default open rules."
+//
+// Deploy:  firebase deploy --only firestore:rules
+// Test:    firebase emulators:exec --only firestore "<your test command>"
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Deletes are soft everywhere (§5.1): the client tombstones by setting deletedAt, and the
+    // tombstone is what propagates the deletion to the user's other devices. A hard delete
+    // would strand those devices holding a row that never goes away, so the API is denied
+    // outright rather than left available to be called by mistake.
+    function isNotHardDelete() {
+      return request.method != 'delete';
+    }
+
+    // The client generates every id (§5.1) and Firestore doc ids == local ids. This pins that
+    // invariant server-side: a doc whose id field disagrees with its path would break the
+    // "no ID remapping anywhere" rule that lets an offline row have a stable identity.
+    function idMatchesPath(docId) {
+      return request.resource.data.id == docId;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid) && isNotHardDelete();
+
+      match /dogs/{dogId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && idMatchesPath(dogId);
+        allow delete: if false;
+
+        match /entries/{entryId} {
+          allow read: if isOwner(uid);
+          allow create, update: if isOwner(uid) && idMatchesPath(entryId);
+          allow delete: if false;
+
+          match /analyses/{analysisId} {
+            allow read: if isOwner(uid);
+            allow create, update: if isOwner(uid) && idMatchesPath(analysisId);
+            allow delete: if false;
+          }
+        }
+      }
+
+      // Media metadata only — the bytes live in Cloud Storage (§5.2). Kept flat rather than
+      // nested under the entry so a device can reconcile uploads without walking every dog.
+      match /media/{assetId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && idMatchesPath(assetId);
+        allow delete: if false;
+      }
+    }
+
+    // Collection-group reads.
+    //
+    // §6's pull path queries `collectionGroup("entries")` and `collectionGroup("analyses")` to
+    // find everything changed since the last sync. **The nested `/users/{uid}/dogs/{dogId}/…`
+    // rules above do not authorize those queries** — that is the single most surprising thing
+    // about Firestore rules, and it fails at runtime with a generic permission error while every
+    // path-addressed write keeps working, so it looks like anything but a rules problem.
+    //
+    // A collection-group query spans every user's data, so there's no `{uid}` in the path to
+    // compare against. The only thing available is a field on the document, which is why
+    // `FirestoreRemoteStore` stamps `ownerUid` on every write and filters every collection-group
+    // query by it. Rule and query are a pair: this rule is unsatisfiable unless the query carries
+    // the matching `where`, and Firestore then rejects the whole query rather than filtering it.
+    match /{path=**}/entries/{entryId} {
+      allow read: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+    match /{path=**}/analyses/{analysisId} {
+      allow read: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // §7.5's global kill-switch: "A single project-wide counter (Firestore) that stops issuing
+    // cloud calls once you're near the free-tier daily ceiling, so you glide into rung 3
+    // gracefully instead of spraying 429s."
+    //
+    // Read-only to clients, and writable only from the console or Admin SDK. That asymmetry is
+    // the point: the switch exists to protect the shared free quota *from* clients, so a client
+    // that could flip its own kill-switch back on would be no kill-switch at all.
+    //
+    // Not covered by the /users/{uid} rules above — it's project-wide, not per-user — so without
+    // this match the catch-all below denies it, `FirestoreKillSwitch` fails closed, and the
+    // cloud rung is silently dead forever while looking like it's "just falling back".
+    match /config/{document} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Anything not matched above is denied. Firestore rules do not cascade, so this is belt and
+    // braces against a future path being added without rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

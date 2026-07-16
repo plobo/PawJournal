@@ -1,0 +1,17 @@
+{
+  "//": [
+    "Firebase CLI config for pawjournal-19d71.",
+    "",
+    "No `storage` block on purpose. Cloud Storage requires the Blaze plan, and this project is",
+    "deliberately Spark with no billing account so that Tier 3's Gemini free tier physically",
+    "cannot charge (§7.5, acceptance criterion 12). `firebase/storage.rules` is kept because it",
+    "is correct if Storage is ever added, but it is not deployed and must not be listed here —",
+    "deploying it would fail, and 'fixing' that failure means enabling billing.",
+    "",
+    "Deploy:  firebase deploy --only firestore:rules,firestore:indexes"
+  ],
+  "firestore": {
+    "rules": "firebase/firestore.rules",
+    "indexes": "firebase/firestore.indexes.json"
+  }
+}
